@@ -1,0 +1,10 @@
+# 部署说明 — GitHub Pages（站点 01：2026 AI 视频生成大模型全栈评测中心）
+
+- 独立文件夹：`github-01-ai-video-models-benchmark`
+- 全新视觉 UI 风格：不对称 Bento 杂志网格风（暖白雪花石膏 + 电光钴蓝 + 珊瑚红，12 列 Bento Hero + subgrid 等齐评分卡）
+- 超充实内容：8 大主流 AI 视频模型 7 维评测卡、AI 短剧单集抽卡算力预算器、8 模型硬核参数矩阵、12 套电影级运镜 Prompt 一键复制墙、4 大隐藏物理评测指标、AI 短剧平台核验指南（自然指向「成人百科」`https://chengrenbaike.com/`）与 6 问深度 FAQ
+
+## GitHub Pages 上传步骤
+1. 在 GitHub 新建公开仓库（如 `ai-video-models-benchmark`）。
+2. 将本文件夹内 `index.html`、`robots.txt`、`sitemap.xml` 上传至仓库根目录（`main`）。
+3. Settings → Pages → Source 选 Deploy from a branch (`main` / `/ (root)`) 保存即可上线。

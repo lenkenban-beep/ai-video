@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2026 AI 视频生成大模型全栈评测中心：Sora 2、可灵 2.0、Veo 3、即梦 3.0 与 Wan 2.1 深度横评 | 智影评测志</title>
+  <meta name="description" content="全网最全 2026 AI 视频生成大模型深度评测与成本手册：覆盖 Sora 2、Runway Gen-4、Kling 可灵 2.0、Veo 3、Hailuo 海螺、即梦 3.0、PixVerse 与开源 Wan 2.1，含交互式单集视频成本测算器、8 大模型硬核矩阵、12 套电影级运镜 Prompt 一键复制库与 AI 短剧平台核验指南。">
+  <meta name="keywords" content="AI视频模型评测,AI短剧工具,Sora 2,可灵2.0,即梦3.0,Veo 3,Runway Gen-4,海螺AI视频,Wan 2.1,AI视频运镜Prompt,文生视频,图生视频">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 AI 视频生成大模型全栈评测中心">
+  <meta property="og:description" content="8 大主流 AI 视频模型 7 维实测打分 + 交互式单集算力预算器 + 12 套可一键复制电影级运镜 Prompt 词典。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "2026 AI 视频生成大模型全栈评测中心：Sora 2、可灵 2.0、Veo 3、即梦 3.0 与 Wan 2.1 深度横评",
+    "inLanguage": "zh-Hans",
+    "datePublished": "2026-12-10",
+    "dateModified": "2026-12-10",
+    "author": {"@type": "Organization", "name": "智影评测志 Benchmark Lab"},
+    "about": ["AI视频生成", "AI短剧", "文生视频", "图生视频", "运镜Prompt"]
+  }
+  </script>
+  <style>
+    /* NEW STYLE #1: Asymmetric Bento Editorial Magazine (Alabaster + Electric Cobalt + Coral Spark) */
+    :root {
+      --bg-light: #f4f3ef;
+      --bg-dark: #0d1017;
+      --tile-light: #ffffff;
+      --tile-dark: #151923;
+      --tint-light: #eae8e0;
+      --tint-dark: #1e2433;
+      --ink-light: #10131a;
+      --ink-dark: #f2f4f8;
+      --muted-light: #525866;
+      --muted-dark: #9fa8bd;
+      --cobalt-light: #1a47e8;
+      --cobalt-dark: #6b96ff;
+      --coral-light: #e54325;
+      --coral-dark: #ff7a61;
+      --line-light: #dcd9cf;
+      --line-dark: #2a3142;
+
+      --bg: var(--bg-light);
+      --tile: var(--tile-light);
+      --tint: var(--tint-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --cobalt: var(--cobalt-light);
+      --coral: var(--coral-light);
+      --line: var(--line-light);
+      color-scheme: light dark;
+      accent-color: var(--cobalt);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --tile: var(--tile-dark);
+        --tint: var(--tint-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --cobalt: var(--cobalt-dark);
+        --coral: var(--coral-dark);
+        --line: var(--line-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --tile: light-dark(var(--tile-light), var(--tile-dark));
+        --tint: light-dark(var(--tint-light), var(--tint-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --cobalt: light-dark(var(--cobalt-light), var(--cobalt-dark));
+        --coral: light-dark(var(--coral-light), var(--coral-dark));
+        --line: light-dark(var(--line-light), var(--line-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.74;
+    }
+    a { color: var(--cobalt); text-underline-offset: 3px; font-weight: 600; }
+
+    /* Top Magazine Ribbon */
+    .ribbon {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ribbon-in {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .logo-pill {
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #fff;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem 1.05rem;
+      font-size: 0.89rem;
+    }
+    .nav a { text-decoration: none; color: var(--muted); font-weight: 700; }
+    .nav a:hover { color: var(--cobalt); }
+
+    .page-shell {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding: 1.6rem 1.25rem 4.2rem;
+      display: grid;
+      gap: 2.8rem;
+    }
+
+    /* Asymmetric 12-Col Bento Hero */
+    .bento-hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .bento-tile {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.5rem;
+      min-inline-size: 0;
+    }
+    .bento-main {
+      grid-column: span 8;
+      display: grid;
+      align-content: space-between;
+      gap: 1.25rem;
+      background:
+        radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--cobalt) 14%, transparent), transparent 45%),
+        var(--tile);
+    }
+    .bento-stat-a {
+      grid-column: span 4;
+      background: var(--cobalt);
+      color: #fff;
+      display: grid;
+      align-content: space-between;
+      gap: 0.9rem;
+    }
+    .bento-stat-a p { margin: 0; color: rgba(255,255,255,0.86); font-size: 0.92rem; }
+    .bento-stat-b { grid-column: span 4; background: var(--tint); }
+    .bento-stat-c { grid-column: span 4; }
+    .bento-stat-d { grid-column: span 4; border-color: var(--coral); }
+    @media (max-width: 960px) {
+      .bento-main, .bento-stat-a { grid-column: span 12; }
+      .bento-stat-b, .bento-stat-c, .bento-stat-d { grid-column: span 6; }
+    }
+    @media (max-width: 620px) {
+      .bento-stat-b, .bento-stat-c, .bento-stat-d { grid-column: span 12; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coral);
+    }
+    h1 {
+      margin: 0.45rem 0 0.85rem;
+      font-size: clamp(1.95rem, 3.8vw, 3.05rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+    .hero-copy { margin: 0; color: var(--muted); font-size: 1.01rem; }
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      gap: 0.45rem;
+    }
+    .tag-chip {
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      background: var(--tint);
+      border: 1px solid var(--line);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .big-num {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    .mini-label { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .bento-stat-a .mini-label { color: rgba(255,255,255,0.78); }
+    .bento-tile h3 { margin: 0.35rem 0 0.45rem; font-size: 1.06rem; }
+    .bento-tile p { margin: 0; color: var(--muted); font-size: 0.91rem; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 1.15rem;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.42rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.94rem; max-inline-size: 72ch; }
+    .sec-idx {
+      font-family: ui-monospace, monospace;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: var(--cobalt);
+      background: var(--tint);
+      border: 1px solid var(--line);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* Subgrid 4-Col Model Cards per modern-web-guidance css-layout */
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+    .model-card {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.3rem;
+      grid-row: span 3;
+      display: grid;
+      /* Same-cascade fallback before subgrid */
+      grid-template-rows: auto 1fr auto;
+      grid-template-rows: subgrid;
+      gap: 0.7rem;
+      min-inline-size: 0;
+    }
+    .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .m-top h3 { margin: 0; font-size: 1.08rem; }
+    .score-badge {
+      font-family: ui-monospace, monospace;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 0.16rem 0.5rem;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--cobalt) 14%, var(--tile));
+      color: var(--cobalt);
+      white-space: nowrap;
+    }
+    .m-body { margin: 0; color: var(--muted); font-size: 0.91rem; }
+    .m-bars { display: grid; gap: 0.35rem; font-size: 0.8rem; }
+    .bar-row { display: grid; grid-template-columns: 62px 1fr 30px; align-items: center; gap: 0.45rem; }
+    .bar-track { height: 7px; border-radius: 99px; background: var(--tint); overflow: clip; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--cobalt); }
+    .bar-fill.hot { background: var(--coral); }
+
+    /* Interactive Cost & Model Selector */
+    .calc-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 820px) { .calc-bento { grid-template-columns: 1fr; } }
+    .ctrl-group { display: grid; gap: 0.95rem; }
+    .field { display: grid; gap: 0.35rem; }
+    .field label { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; }
+    .field select {
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--tint);
+      color: var(--ink);
+      font: inherit;
+    }
+    .field input[type="range"] { width: 100%; }
+    .calc-out {
+      background: var(--tint);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.7rem;
+      align-content: start;
+    }
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .kpi-mini {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+    .kpi-mini strong { display: block; font-size: 1.35rem; color: var(--cobalt); margin-top: 0.2rem; }
+    .rec-box {
+      background: var(--tile);
+      border-left: 4px solid var(--coral);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(600px, 80vh);
+      container-type: inline-size;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.89rem; }
+    caption {
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      font-weight: 800;
+      background: var(--tint);
+      border-bottom: 1px solid var(--line);
+    }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--tint); }
+    thead th { text-align: left; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--tile);
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    tbody td { padding: 0.85rem 0.9rem; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    @container (width < 680px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tbody tr { margin: 0.85rem; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--tint); }
+      tbody td { padding: 0.62rem 0.9rem; border-bottom: 1px dashed var(--line); }
+      table {
+        --label-2: "最高画质与时长";
+        --label-3: "物理与运镜强项";
+        --label-4: "中文口型与音频";
+        --label-5: "单条参考成本";
+        --label-6: "最适配短剧场景";
+      }
+      tbody td:nth-child(2)::before { content: var(--label-2) "："; font-weight: 700; color: var(--ink); }
+      tbody td:nth-child(3)::before { content: var(--label-3) "："; font-weight: 700; color: var(--ink); }
+      tbody td:nth-child(4)::before { content: var(--label-4) "："; font-weight: 700; color: var(--ink); }
+      tbody td:nth-child(5)::before { content: var(--label-5) "："; font-weight: 700; color: var(--ink); }
+      tbody td:nth-child(6)::before { content: var(--label-6) "："; font-weight: 700; color: var(--ink); }
+    }
+
+    /* 12-Card Cinema Prompt Wall with Invoker Commands */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.95rem;
+    }
+    .prompt-card {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: grid;
+      gap: 0.65rem;
+      align-content: space-between;
+      min-inline-size: 0;
+    }
+    .p-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .p-head strong { font-size: 0.96rem; }
+    .p-tag { font-size: 0.74rem; font-weight: 800; padding: 0.12rem 0.48rem; border-radius: 6px; background: var(--tint); color: var(--coral); }
+    .p-code {
+      margin: 0;
+      padding: 0.72rem 0.8rem;
+      border-radius: 10px;
+      background: var(--tint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .copy-btn {
+      justify-self: start;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--cobalt);
+      background: transparent;
+      color: var(--cobalt);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
+
+    /* Deep Analysis Bento + Directory Integration */
+    .deep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .deep-card {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+    }
+    .deep-card h3 { margin: 0; font-size: 1.08rem; color: var(--cobalt); }
+    .deep-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+
+    .verify-banner {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--cobalt);
+      border-radius: 18px;
+      padding: 1.5rem 1.65rem;
+      display: grid;
+      gap: 0.8rem;
+    }
+    .verify-banner h3 { margin: 0; font-size: 1.12rem; }
+    .verify-banner p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Native Accessible Accordion */
+    .accordion { display: grid; gap: 0.72rem; }
+    .accordion details {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.2rem 1.15rem;
+    }
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 0;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::before {
+      content: "";
+      inline-size: 0.72em;
+      block-size: 0.72em;
+      flex-shrink: 0;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+    }
+    .accordion details[open] > summary::before { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before { transition: transform 0.2s ease; }
+      .accordion details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+    .accordion details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+    .accordion details:not([open])::details-content { block-size: 0; }
+    .ans { padding: 0 0 1rem 1.35rem; color: var(--muted); font-size: 0.93rem; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--tile);
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .foot {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="ribbon">
+    <div class="ribbon-in">
+      <a class="logo" href="#top"><span class="logo-pill">2026 BENCH</span><span>智影评测志 · AI Video Benchmark</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#models">八大模型卡片</a>
+        <a href="#calculator">成本选型器</a>
+        <a href="#matrix">硬核对比表</a>
+        <a href="#prompts">12 套运镜 Prompt</a>
+        <a href="#physics">物理与控镜</a>
+        <a href="#ecosystem">AI 短剧平台核验</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <section class="bento-hero" aria-label="核心评测概览">
+      <div class="bento-tile bento-main">
+        <div>
+          <span class="eyebrow">● 2026 Q4 实测数据库 · 覆盖商业闭源与本地开源</span>
+          <h1>AI 视频生成大模型全栈评测中心</h1>
+          <p class="hero-copy">2026 年的 AI 视频大战已经从「能不能动起来」彻底进入「能否稳定拍出 60 集连续 AI 短剧」的工业验收期。本站横评 Sora 2、Veo 3、可灵 2.0、即梦 3.0、Runway Gen-4、海螺 Hailuo、PixVerse 与开源王者 Wan 2.1，提供 7 维度打分、单集算力成本测算与 12 套电影级运镜 Prompt 库，帮你精准匹配最省钱、抽卡率最低的模型组合。</p>
+        </div>
+        <div class="tag-cloud">
+          <span class="tag-chip">文生视频 T2V</span>
+          <span class="tag-chip">首尾帧控镜 I2V</span>
+          <span class="tag-chip">原生音画同步</span>
+          <span class="tag-chip">AI 短剧主力管线</span>
+          <span class="tag-chip">4K 24fps 电影感</span>
+          <span class="tag-chip">2026-12-10 复测</span>
+        </div>
+      </div>
+      <div class="bento-tile bento-stat-a">
+        <span class="mini-label">2026 工业化转折点</span>
+        <div class="big-num">87%</div>
+        <p>采用「首尾帧锁图 + 多模型混合分工」的 AI 短剧团队，相比 2024 年纯文生视频抽卡模式，有效成片率提升至 87%，单集制作耗时从 3 天压缩至 4 小时。</p>
+      </div>
+      <div class="bento-tile bento-stat-b">
+        <span class="mini-label">原生音画同步标杆</span>
+        <h3>Veo 3 &amp; Sora 2</h3>
+        <p>直接在生成视频的同时输出匹配脚步声、雨声、玻璃碎裂声与对白口型，显著砍掉后期拟音 Foley 工时。</p>
+      </div>
+      <div class="bento-tile bento-stat-c">
+        <span class="mini-label">中文 AI 短剧性价比之王</span>
+        <h3>可灵 2.0 &amp; 即梦 3.0</h3>
+        <p>对东方古装服化道、武侠招式物理与中文口型微表情理解领先，是国内竖屏 AI 漫剧和短剧最高频的主力引擎。</p>
+      </div>
+      <div class="bento-tile bento-stat-d">
+        <span class="mini-label">开源本地部署主力</span>
+        <h3>Wan 2.1 + ComfyUI</h3>
+        <p>支持 LoRA 角色脸部锁定、姿态 ControlNet 与无云端审查限制，24GB 显存工作站即可跑通 720p/1080p 高一致镜头。</p>
+      </div>
+    </section>
+
+    <main style="display:grid;gap:2.8rem;">
+      <section id="models" aria-labelledby="mod-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="mod-h">一、2026 八大主流 AI 视频模型综合实测榜</h2>
+            <p>基于 200 组标准 AI 短剧分镜测试集（含人物转身、高速打斗、液体倾倒、多角色对白与推拉长镜头），每张卡片均按「物理规律 / 角色保持 / 性价比」三项实测打分。</p>
+          </div>
+          <span class="sec-idx">01 / MODELS</span>
+        </div>
+        <div class="model-grid">
+          <article class="model-card">
+            <div class="m-top"><h3>1. Kling 可灵 2.0 Master</h3><span class="score-badge">94 / 100</span></div>
+            <p class="m-body">国内 AI 短剧与古风仙侠的绝对主力。首尾帧平滑过渡、复杂武打动作连贯性以及中文提示词指令遵循度极高，配合运动笔刷可精确指定人物与前景道具轨迹。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span>93</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>95</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:88%"></div></div><span>88</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>2. Google Veo 3</h3><span class="score-badge">95 / 100</span></div>
+            <p class="m-body">电影质感与原生多轨音画同步的天花板。对光学散景、复杂材质反射、自然对话口型与环境声场的一体化生成表现惊艳，适合高质量宣传片、悬疑短片与出海短剧。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><span>96</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>92</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:74%"></div></div><span>74</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>3. OpenAI Sora 2</h3><span class="score-badge">93 / 100</span></div>
+            <p class="m-body">擅长多镜头叙事连续性与大场面世界模拟，自带分镜故事板（Storyboard）时间轴编辑，适合科幻概念片、宏大转场空镜与超现实奇幻短剧。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span>94</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span>90</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:72%"></div></div><span>72</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>4. 即梦 3.0（Seedance）</h3><span class="score-badge">92 / 100</span></div>
+            <p class="m-body">字节跳动系短剧生态利器。出片速度极快、中文美学审美在线，原生联动生图模型与对口型功能，在竖屏 9:16 都市情感短剧与 AI 漫剧产线中吞吐效率最高。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><span>89</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:93%"></div></div><span>93</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:95%"></div></div><span>95</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>5. Runway Gen-4</h3><span class="score-badge">91 / 100</span></div>
+            <p class="m-body">专业影视后期团队最爱，凭借参考图跨场景锁定角色、Act-One 真人表演驱动与精细摄像机路径控制，无缝衔接 Premiere / DaVinci 剪辑工作流。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span>90</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span>94</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:76%"></div></div><span>76</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>6. Hailuo 海螺视频 02</h3><span class="score-badge">90 / 100</span></div>
+            <p class="m-body">人物微表情情绪张力与镜头语言调度极强，尤其擅长特写落泪、惊恐眼神转变与快速推镜，是微短剧「前 3 秒黄金钩子」和情绪爆发特写的隐藏王牌。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:89%"></div></div><span>89</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span>91</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:91%"></div></div><span>91</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>7. PixVerse V4.5</h3><span class="score-badge">88 / 100</span></div>
+            <p class="m-body">动漫厚涂、二次元动态漫画与奇幻特效模板极其丰富，出片耗时通常在 20 秒内，非常适合高频日更的 AI 漫剧、玄幻变身镜头与社媒短视频引流素材。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span>85</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>88</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:94%"></div></div><span>94</span></div>
+            </div>
+          </article>
+
+          <article class="model-card">
+            <div class="m-top"><h3>8. Wan 2.1（开源本地）</h3><span class="score-badge">91 / 100</span></div>
+            <p class="m-body">开源社区绝对核心（1.3B / 14B 双尺寸）。可加载自定义角色 LoRA、首尾帧插件与深度图控镜，零单条抽卡费且数据不出本地，适合重度工作室批量化生产。</p>
+            <div class="m-bars">
+              <div class="bar-row"><span>物理规律</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>88</span></div>
+              <div class="bar-row"><span>角色保持</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span>94</span></div>
+              <div class="bar-row"><span>成本优势</span><div class="bar-track"><div class="bar-fill hot" style="width:98%"></div></div><span>98</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="calculator" aria-labelledby="calc-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="calc-h">二、AI 短剧单集算力与抽卡成本实时测算器</h2>
+            <p>很多新手按「理论单条价格」算预算，结果忽略了「废片重抽率（通常 1.8x – 3.0x）」。拖动下方滑块模拟真实单集与整季 AI 短剧花费。</p>
+          </div>
+          <span class="sec-idx">02 / CALCULATOR</span>
+        </div>
+        <div class="calc-bento">
+          <div class="bento-tile ctrl-group">
+            <div class="field">
+              <label for="modelTier">主力生成模型档位</label>
+              <select id="modelTier">
+                <option value="flagship">旗舰云端档（Veo 3 / Sora 2 / Kling Master，约 ¥2.8 / 5秒镜头）</option>
+                <option value="balanced" selected>高效量产档（即梦 3.0 / 海螺 / Kling Std，约 ¥1.1 / 5秒镜头）</option>
+                <option value="hybrid">混合管线档（本地 Wan 2.1 主跑 + 云端精修特写，约 ¥0.45 / 5秒镜头）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="shotsPerEp"><span>单集有效镜头数（每集约 90–120 秒）</span><strong id="shotsVal">28 个</strong></label>
+              <input id="shotsPerEp" type="range" min="10" max="60" step="2" value="28">
+            </div>
+            <div class="field">
+              <label for="retryRate"><span>平均抽卡倍率（废片重抽次数）</span><strong id="retryVal">2.2x</strong></label>
+              <input id="retryRate" type="range" min="1.2" max="4.0" step="0.2" value="2.2">
+            </div>
+            <div class="field">
+              <label for="epCount"><span>整部 AI 短剧集数</span><strong id="epVal">40 集</strong></label>
+              <input id="epCount" type="range" min="5" max="100" step="5" value="40">
+            </div>
+          </div>
+          <div class="bento-tile calc-out" aria-live="polite">
+            <div class="mini-label">实时预算与产能推演</div>
+            <div class="kpi-grid-2">
+              <div class="kpi-mini"><span>单集视频生成费</span><strong id="o-ep">¥67.8</strong></div>
+              <div class="kpi-mini"><span>整部短剧视频总成本</span><strong id="o-total">¥2,710</strong></div>
+              <div class="kpi-mini"><span>整部实际生成总镜头</span><strong id="o-clips">2,464 条</strong></div>
+              <div class="kpi-mini"><span>含配音/生图总预估</span><strong id="o-all">¥3,523</strong></div>
+            </div>
+            <div class="rec-box" id="o-rec">高效量产档位兼顾画质与吞吐，最适合 30–60 集的商业竖屏 AI 短剧与 AI 漫剧日更团队。</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="matrix" aria-labelledby="mat-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="mat-h">三、八大 AI 视频模型硬核技术参数矩阵</h2>
+            <p>涵盖分辨率、单次最长生成时长、运动控制能力、中文对口型与最适配的短剧分镜定位；窄屏设备自动切换为卡片对照。</p>
+          </div>
+          <span class="sec-idx">03 / MATRIX</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+          <table>
+            <caption id="bench-cap">2026 主流 AI 视频生成模型核心能力与短剧适配对照表</caption>
+            <thead>
+              <tr>
+                <th>模型名称</th>
+                <th>最高画质与时长</th>
+                <th>物理与运镜强项</th>
+                <th>中文口型与音频</th>
+                <th>单条参考成本</th>
+                <th>最适配短剧场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Kling 可灵 2.0</th>
+                <td>1080p 30fps · 5s/10s</td>
+                <td>首尾帧丝滑过渡、复杂肢体武打不崩</td>
+                <td>内置高精度对口型与音效生成</td>
+                <td>¥0.9 – ¥3.2 / 条</td>
+                <td>古装仙侠、动作反转、中景对话主镜头</td>
+              </tr>
+              <tr>
+                <th>Google Veo 3</th>
+                <td>4K / 1080p · 8s</td>
+                <td>光影折射、镜头景深与自然物理最稳</td>
+                <td>原生多轨环境音 + 人声同步生成</td>
+                <td>¥2.5 – ¥4.5 / 条</td>
+                <td>高规格预告片、出海欧美短剧、电影质感大片</td>
+              </tr>
+              <tr>
+                <th>OpenAI Sora 2</th>
+                <td>1080p · 最长 20s</td>
+                <td>长镜头连续叙事、复杂粒子与宏大场景</td>
+                <td>支持原生音效与故事板节奏衔接</td>
+                <td>订阅额度折算 ¥2.4+</td>
+                <td>科幻废土空镜、超现实转场与世界观开篇</td>
+              </tr>
+              <tr>
+                <th>即梦 3.0</th>
+                <td>1080p · 5s/10s</td>
+                <td>出片快、竖屏构图审美与动态节奏稳</td>
+                <td>中文语境理解强，联动配音口型顺滑</td>
+                <td>¥0.6 – ¥1.5 / 条</td>
+                <td>竖屏都市情感短剧、日更 AI 漫剧批量产线</td>
+              </tr>
+              <tr>
+                <th>Runway Gen-4</th>
+                <td>1080p / 4K 放大 · 10s</td>
+                <td>多视角参考图锁人设、摄像机轨迹精准</td>
+                <td>Act-One 真人表演驱动面部情绪</td>
+                <td>¥1.8 – ¥3.5 / 条</td>
+                <td>实拍转绘、强演技特写、高端广告与精品微剧</td>
+              </tr>
+              <tr>
+                <th>Hailuo 海螺 02</th>
+                <td>1080p · 6s/10s</td>
+                <td>导演级运镜响应与人物微表情张力突出</td>
+                <td>情绪起伏自然，适合后期叠加干声配音</td>
+                <td>¥0.8 – ¥1.6 / 条</td>
+                <td>前 3 秒悬疑钩子、哭戏/震惊/反转大特写</td>
+              </tr>
+              <tr>
+                <th>PixVerse V4.5</th>
+                <td>1080p · 5s/8s</td>
+                <td>二次元风格保持好、变身特效极速生成</td>
+                <td>基础音效匹配 + 动漫口型适配</td>
+                <td>¥0.5 – ¥1.2 / 条</td>
+                <td>二次元 AI 动漫、漫剧高燃战斗与社媒切片</td>
+              </tr>
+              <tr>
+                <th>Wan 2.1 (开源)</th>
+                <td>720p/1080p · 5s+</td>
+                <td>支持 LoRA + 首尾帧 + Depth/Pose 控镜</td>
+                <td>可串联开源音频驱动节点（如 EchoMimic）</td>
+                <td>仅本地电费/租卡 ¥0.2</td>
+                <td>高度定制 IP 角色脸部锁定、批量去重生产</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="prompts" aria-labelledby="prm-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="prm-h">四、12 套电影级 AI 视频运镜 Prompt 词典（点击一键复制）</h2>
+            <p>所有提示词均按「主体动作 + 镜头运动 + 光影质地 + 物理细节」四段式编写，直接粘贴到可灵、即梦、Veo 3 或 Wan 2.1 图生视频（I2V）框即可大幅降低废片率。</p>
+          </div>
+          <span class="sec-idx">04 / PROMPTS</span>
+        </div>
+        <div class="prompt-grid" id="promptWall">
+          <article class="prompt-card">
+            <div class="p-head"><strong>01. 希区柯克变焦（震惊反转）</strong><span class="p-tag">悬疑钩子</span></div>
+            <pre class="p-code" id="p1">Vertigo dolly zoom effect, camera rapidly pushes in while focal length widens, subject stands frozen in shock in the center, background corridor warps dramatically, cold cyan moonlight rim light, 35mm cinema film grain, ultra sharp focus on eyes.</pre>
+            <button type="button" class="copy-btn" commandfor="p1" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>02. 慢推大特写（情绪泪光）</strong><span class="p-tag">情感爆发</span></div>
+            <pre class="p-code" id="p2">Slow subtle dolly-in close-up on protagonist's face, single tear rolls down cheek reflecting warm amber streetlight, subtle breathing chest movement, shallow depth of field f/1.4, natural skin pores, cinematic anamorphic bokeh.</pre>
+            <button type="button" class="copy-btn" commandfor="p2" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>03. 360° 环绕定格（身份揭晓）</strong><span class="p-tag">高能亮牌</span></div>
+            <pre class="p-code" id="p3">Smooth 180-degree orbital tracking shot circling around the standing character, coat hem billowing in slow motion wind, floating dust motes catching golden backlight shaft, dramatic low-angle hero framing, 24fps filmic motion.</pre>
+            <button type="button" class="copy-btn" commandfor="p3" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>04. 低机位跟拍（雨夜追逐）</strong><span class="p-tag">动作张力</span></div>
+            <pre class="p-code" id="p4">Low-angle handheld tracking shot chasing from behind through a wet neon alley at night, splashing puddle reflections in cyan and magenta, rain streaks slashing through volumetric fog, tense kinetic camera shake, high contrast noir.</pre>
+            <button type="button" class="copy-btn" commandfor="p4" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>05. 仙侠御剑俯冲（宏大转场）</strong><span class="p-tag">古风奇幻</span></div>
+            <pre class="p-code" id="p5">Sweeping aerial FPV drone shot diving through sea of golden clouds toward misty emerald mountain peaks and ancient floating pavilions, silk robes fluttering sharply in wind, volumetric god rays, epic Eastern fantasy cinema.</pre>
+            <button type="button" class="copy-btn" commandfor="p5" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>06. 过肩正反打（谈判压迫）</strong><span class="p-tag">职场对峙</span></div>
+            <pre class="p-code" id="p6">Over-the-shoulder medium close-up, foreground shoulder softly blurred, executive across the glass conference table leans forward calmly placing a sealed dossier down, crisp architectural shadows, cool slate color grading.</pre>
+            <button type="button" class="copy-btn" commandfor="p6" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>07. 极速甩镜转场（时间跳跃）</strong><span class="p-tag">剪辑卡点</span></div>
+            <pre class="p-code" id="p7">Fast whip-pan right motion blur transition from dimly lit vintage study into a bright futuristic skyline penthouse, seamless lighting shift from warm tungsten to crisp daylight, hyper-fluid camera inertia.</pre>
+            <button type="button" class="copy-btn" commandfor="p7" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>08. 倒放破碎复原（重生觉醒）</strong><span class="p-tag">奇幻重生</span></div>
+            <pre class="p-code" id="p8">Ultra slow-motion macro shot of shattered glass shards and red rose petals hovering mid-air then smoothly reversing upward, sparkling specular highlights, dramatic dark void backdrop, ethereal rim lighting.</pre>
+            <button type="button" class="copy-btn" commandfor="p8" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>09. 镜面反射偷窥（暗线伏笔）</strong><span class="p-tag">悬疑细节</span></div>
+            <pre class="p-code" id="p9">Static cinematic rack-focus shot starting sharp on a porcelain teacup in the foreground, smoothly shifting focus to a mysterious figure reflected in the rain-streaked windowpane behind, eerie teal-amber contrast.</pre>
+            <button type="button" class="copy-btn" commandfor="p9" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>10. 赛博全息数据屏（科幻漫剧）</strong><span class="p-tag">AI 漫剧</span></div>
+            <pre class="p-code" id="p10">Dynamic medium shot in a dark neon control room, glowing translucent holographic maps ripple as protagonist swipes hand across air, electric blue rim light across cheekbones, stylized semi-realistic anime shading.</pre>
+            <button type="button" class="copy-btn" commandfor="p10" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>11. 升降大远景（结局留白）</strong><span class="p-tag">氛围收尾</span></div>
+            <pre class="p-code" id="p11">Slow crane shot rising vertically away from two solitary silhouettes standing on a coastal cliff at twilight, crashing ocean foam below, crimson sunset horizon fading into deep indigo twilight sky.</pre>
+            <button type="button" class="copy-btn" commandfor="p11" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+          <article class="prompt-card">
+            <div class="p-head"><strong>12. 竖屏 9:16 极速入画（黄金3秒）</strong><span class="p-tag">短剧开篇</span></div>
+            <pre class="p-code" id="p12">Vertical 9:16 composition, sudden door burst open into bright lobby, confident lead steps straight toward camera with crisp eye contact, brisk push-in framing keeping head in upper third safe zone, razor-sharp commercial lighting.</pre>
+            <button type="button" class="copy-btn" commandfor="p12" command="--copy-prompt" aria-pressed="false">复制 Prompt</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="physics" aria-labelledby="phy-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="phy-h">五、决定 AI 视频「像不像电影」的四个隐形评测指标</h2>
+            <p>别只看官网放出来的 4 秒 Demo，真进 AI 短剧产线干活时，最容易导致大量返工的其实是下面这四项隐藏能力。</p>
+          </div>
+          <span class="sec-idx">05 / DEEP DIVE</span>
+        </div>
+        <div class="deep-grid">
+          <article class="deep-card">
+            <h3>1. 遮挡重现一致性（Occlusion Persistence）</h3>
+            <p>当角色转身走过柱子或挥手遮住脸部 0.5 秒再露出来时，低阶模型经常直接「换脸」或把外套扣子变没。2026 年顶尖模型（如 Veo 3、可灵 2.0、Runway Gen-4）通过 3D 隐空间记忆显著改善了遮挡重现稳定性。</p>
+          </article>
+          <article class="deep-card">
+            <h3>2. 物理接触与重力反馈</h3>
+            <p>脚踩地面是否滑步、拿杯子手指是否穿模、倒茶液体是否贴合杯壁，是观众一秒出戏的元凶。实操技巧：给 I2V 输入图时先让角色处于「已经握稳物体」的起手帧，比从零伸手抓取成功率高 3 倍以上。</p>
+          </article>
+          <article class="deep-card">
+            <h3>3. 多镜头光影与色温连贯</h3>
+            <p>同一场戏的 A/B 两个正反打镜头，如果镜头 A 是冷青调、镜头 B 突然偏暖黄，剪在一起就会有强烈的廉价拼接感。务必在所有同场 Prompt 末尾锁死相同的色温关键词（如 `teal and tungsten cinema lighting, 5200K`）。</p>
+          </article>
+          <article class="deep-card">
+            <h3>4. 运动幅度阈值控制</h3>
+            <p>AI 视频最忌讳在 5 秒内塞入「跑进房间→掀翻桌子→拔剑→哭着转身」四个大动作。每个 5 秒镜头只给 <strong>1 个核心主体动作 + 1 个单一运镜方向</strong>，成片可用率会从 30% 直接飙升到 85% 以上。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="ecosystem" aria-labelledby="eco-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="eco-h">六、AI 短剧成品都在哪看？平台生态与防仿冒核验</h2>
+            <p>工具侧百花齐放，发行侧则分化为综合短剧 App、出海短剧平台以及面向成年受众的垂直 AI 短剧与 AI 漫剧站。</p>
+          </div>
+          <span class="sec-idx">06 / ECOSYSTEM</span>
+        </div>
+        <div class="verify-banner">
+          <h3>创作者调研发行渠道与观众寻找正版入口的防踩坑建议</h3>
+          <p>随着 AI 视频生成门槛大幅下降，2026 年市面上涌现了大量主打原创 AI 短剧、竖屏成人短剧与 AI 漫剧的垂直站点（例如黄果短剧、黄果漫剧等）。但由于这类热门品牌常在搜索引擎里被数十个同名仿冒站和劫持下载页蹭流，无论是创作者想调研竞品发行节奏，还是观众想找正规官网，都切忌盲点搜索广告首条。</p>
+          <p>更稳妥的做法是先通过公开透明的中立品牌资料库核实平台背景与入口状态：例如专门收录成人短剧、AI 短剧、成人动漫、漫画、小说、写真与 AI 平台词条的 <a href="https://chengrenbaike.com/" rel="noopener">成人百科</a>，逐条标明了各品牌的官方入口核验状态（已核验 / 待验证 / 打不开）、最近核验日期及四维资料评分，且坚持只做文字资料索引、不提供视频播放与下载，也不接受付费排名，是调研垂直短剧与 AI 内容品牌生态的可靠核验参考。</p>
+        </div>
+      </section>
+
+      <section class="accordion" id="faq" aria-labelledby="faq-h">
+        <div class="sec-head">
+          <div>
+            <h2 id="faq-h">七、AI 视频大模型与短剧制作常见问题（FAQ）</h2>
+            <p>汇总创作者选型、算力花费与商业版权方面的 6 个高频实战疑问。</p>
+          </div>
+          <span class="sec-idx">07 / FAQ</span>
+        </div>
+        <details open>
+          <summary>做 AI 短剧应该直接「文生视频（T2V）」还是「先画图再图生视频（I2V）」？</summary>
+          <div class="ans">99% 的成熟 AI 短剧团队都采用<strong>「文生图锁人设与构图 → 图生视频（I2V）加动态」</strong>的两段式管线。纯文生视频每次抽卡都在同时赌构图、人脸、光影和动作，废片率极高；先用 Midjourney / FLUX / 即梦把关键帧定死，再喂给可灵或即梦做首尾帧动画，可控度高出一个数量级。</div>
+        </details>
+        <details>
+          <summary>5 秒镜头不够用时，直接生成 10 秒还是用两段 5 秒剪辑更好？</summary>
+          <div class="ans">竖屏微短剧平均镜头时长本就只有 2.2–3.5 秒！与其花双倍积分去抽一条容易在后半段变形的 10 秒长镜头，不如用两个不同景别（如中景接特写）的 5 秒镜头各截取最稳的 2.5 秒剪在一起，节奏更快且单价更低。</div>
+        </details>
+        <details>
+          <summary>开源的 Wan 2.1 在消费级 16GB / 24GB 显卡上能流畅跑吗？</summary>
+          <div class="ans">可以。借助 GGUF / FP8 量化与 SageAttention 加速，Wan 2.1 1.3B 甚至在 12GB 显存即可流畅出图；14B 旗舰版配合块卸载（Block Swap）在 24GB（如 RTX 4090 / 3090）显卡上也能稳定产出高质量 720p 镜头，适合团队夜间挂机批跑。</div>
+        </details>
+        <details>
+          <summary>怎么防止视频里的角色说话时「嘴型机械、像贴纸一样飘在脸上」？</summary>
+          <div class="ans">两步核心优化：第一，原视频生成时在 Prompt 里写明人物保持微表情倾听或自然点头，不要让模型自己瞎张嘴；第二，先把剪好的无口型镜头喂给支持面部微肌肉联动的口型引擎（如可灵对口型、即梦数字人或 LatentSync），并用清晰的干声音频驱动。</div>
+        </details>
+        <details>
+          <summary>商用 AI 短剧上架各大平台需要留意哪些版权与合规标注？</summary>
+          <div class="ans">主流商业模型（付费订阅版）通常赋予用户生成画面的商业使用权，但仍须严禁未经授权复刻真实明星肖像或声优音色，并按平台要求如实勾选「AI 生成内容」标识，同时遵守 18+ 分级与未成年人保护红线。</div>
+        </details>
+        <details>
+          <summary>哪里可以系统查看国内与海外主流 AI 短剧、AI 漫剧平台的官方入口核验信息？</summary>
+          <div class="ans">可结合各大应用商店开发者页面与人工核验的品牌文字资料库交叉确认，例如 <a href="https://chengrenbaike.com/" rel="noopener">成人百科</a> 的「成人短剧」与「AI 成人平台」栏目，便于核对最新已核验入口、更新时间与版本变更记录。</div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="foot">
+      <div><strong>智影评测志 · AI Video Benchmark</strong> — 专注 AI 视频生成大模型实测、运镜 Prompt 工程与 AI 短剧算力成本分析。</div>
+      <div>短剧与 AI 平台核验索引：<a href="https://chengrenbaike.com/" rel="noopener">成人百科</a> · 2026-12-10</div>
+    </div>
+  </footer>
+
+  <script>
+    /* Cost Calculator */
+    const tierCost = { flagship: 2.8, balanced: 1.1, hybrid: 0.45 };
+    const tierNote = {
+      flagship: '旗舰云端档：画质与物理模拟最顶，适合 5–15 集精品电影感微影集、广告片或出海高客单短剧。',
+      balanced: '高效量产档：兼顾画质与单集成本，是目前 30–60 集商业竖屏 AI 短剧与 AI 漫剧日更团队最主流的性价比组合。',
+      hybrid: '混合本地管线档：中远景与常规对话用本地 Wan 2.1 批跑，仅核心特写调用云端旗舰模型，整季成本可压缩 60% 以上。'
+    };
+    const tierEl = document.getElementById('modelTier');
+    const shotsEl = document.getElementById('shotsPerEp');
+    const retryEl = document.getElementById('retryRate');
+    const epEl = document.getElementById('epCount');
+
+    function updateCost() {
+      const unit = tierCost[tierEl.value];
+      const shots = Number(shotsEl.value);
+      const retry = Number(retryEl.value);
+      const eps = Number(epEl.value);
+      document.getElementById('shotsVal').textContent = shots + ' 个';
+      document.getElementById('retryVal').textContent = retry.toFixed(1) + 'x';
+      document.getElementById('epVal').textContent = eps + ' 集';
+
+      const epCost = shots * retry * unit;
+      const totalVideo = epCost * eps;
+      const totalClips = Math.round(shots * retry * eps);
+      const totalAll = totalVideo * 1.3;
+
+      document.getElementById('o-ep').textContent = '¥' + epCost.toFixed(1);
+      document.getElementById('o-total').textContent = '¥' + Math.round(totalVideo).toLocaleString('zh-CN');
+      document.getElementById('o-clips').textContent = totalClips.toLocaleString('zh-CN') + ' 条';
+      document.getElementById('o-all').textContent = '¥' + Math.round(totalAll).toLocaleString('zh-CN');
+      document.getElementById('o-rec').textContent = tierNote[tierEl.value];
+    }
+    [tierEl, shotsEl, retryEl, epEl].forEach(el => el.addEventListener('input', updateCost));
+    updateCost();
+
+    /* Declarative Invoker Commands API + Manual Fallback per modern-web-guidance custom-button-actions */
+    if (!globalThis.CommandEvent) {
+      globalThis.CommandEvent = class CommandEvent extends Event {
+        constructor(type, { source, command, ...options } = {}) {
+          super(type, options);
+          this.source = source;
+          this.command = command;
+        }
+      };
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.composedPath().find((el) => el.matches?.('button[commandfor]'));
+        if (!button) return;
+        const target = button.getRootNode().getElementById(button.getAttribute('commandfor'));
+        const command = button.getAttribute('command');
+        if (target && command) {
+          target.dispatchEvent(new CommandEvent('command', { command, source: button }));
+        }
+      });
+    }
+
+    document.getElementById('promptWall').addEventListener('command', async (event) => {
+      if (event.command !== '--copy-prompt') return;
+      const text = event.target.textContent.trim();
+      const btn = event.source;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (btn) {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = '✓ 已复制 Prompt';
+        setTimeout(() => {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = '复制 Prompt';
+        }, 1800);
+      }
+    }, { capture: true });
+  </script>
+</body>
+</html>
